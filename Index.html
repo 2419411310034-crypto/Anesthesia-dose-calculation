@@ -1,1 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anesthesia Dose Calculator</title>
 
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        width: 350px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f1f1f1;
+        border-radius: 6px;
+    }
+
+    .error {
+        color: red;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Anesthesia Dose Calculator</h2>
+
+    <label>Patient Weight (kg)</label>
+    <input type="number" id="weight" min="1" step="0.1">
+
+    <label>Dose (mg/kg)</label>
+    <input type="number" id="dosePerKg" min="0.01" step="0.01">
+
+    <label>Drug Concentration (mg/ml)</label>
+    <input type="number" id="concentration" min="0.01" step="0.01">
+
+    <button onclick="calculateDose()">Calculate</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="result" id="result" style="display:none;">
+        <p><strong>Total Dose:</strong> <span id="totalDose"></span> mg</p>
+        <p><strong>Required Volume:</strong> <span id="volume"></span> ml</p>
+    </div>
+</div>
+
+<script>
+function calculateDose() {
+
+    let weight = parseFloat(document.getElementById("weight").value);
+    let dosePerKg = parseFloat(document.getElementById("dosePerKg").value);
+    let concentration = parseFloat(document.getElementById("concentration").value);
+
+    let errorDiv = document.getElementById("error");
+    let resultDiv = document.getElementById("result");
+
+    errorDiv.innerHTML = "";
+    resultDiv.style.display = "none";
+
+    if (isNaN(weight) || isNaN(dosePerKg) || isNaN(concentration)) {
+        errorDiv.innerHTML = "Please enter all values correctly.";
+        return;
+    }
+
+    if (weight <= 0 || dosePerKg <= 0 || concentration <= 0) {
+        errorDiv.innerHTML = "Values must be greater than zero.";
+        return;
+    }
+
+    let totalDose = weight * dosePerKg;
+    let volume = totalDose / concentration;
+
+    document.getElementById("totalDose").innerText = totalDose.toFixed(2);
+    document.getElementById("volume").innerText = volume.toFixed(2);
+
+    resultDiv.style.display = "block";
+}
+</script>
+
+</body>
+</html>
